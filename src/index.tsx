@@ -53,7 +53,6 @@ const Slider: React.FC<SliderProps> & { Slide: React.FC<SlideProps> } = ({
 
     // Dynamically create the CSS keyframes for the animation
     const style = document.createElement("style");
-    style.type = "text/css";
     const keyFrames = `
       @keyframes slider_logo_slider_${idNanoid} {
         0% {
@@ -64,12 +63,12 @@ const Slider: React.FC<SliderProps> & { Slide: React.FC<SlideProps> } = ({
         }
       }`;
 
-    style.innerHTML = keyFrames;
-    document.getElementsByTagName("head")[0].appendChild(style);
+    style.textContent = keyFrames;
+    document.head.appendChild(style);
 
     // Cleanup the created styles on component unmount
     return () => {
-      document.getElementsByTagName("head")[0].removeChild(style);
+      document.head.removeChild(style);
     };
   }, [toRight, width, children, idNanoid]);
 
